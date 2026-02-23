@@ -420,7 +420,9 @@ def test_iceberg_sink_parquet_arrow_schema_roundtrip_all_iceberg_types(
         arrow_schema=table_data.arrow_schema,
     )
 
-    tbl.add_files([data_file_path], check_duplicate_files=False)
+    tbl.add_files(
+        [format_file_uri_iceberg(data_file_path)], check_duplicate_files=False
+    )
 
     assert_frame_equal(pl.scan_iceberg(tbl).collect(), table_data.polars_df)
     assert_frame_equal(pl.DataFrame(tbl.scan().to_arrow()), table_data.polars_df)
