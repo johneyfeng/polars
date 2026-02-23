@@ -413,7 +413,7 @@ def test_iceberg_sink_parquet_arrow_schema_roundtrip_all_iceberg_types(
 
     tbl = catalog.create_table("namespace.table", iceberg_schema)
 
-    data_file_path = tmp_path / "data.parquet"
+    data_file_path = str(tmp_path / "data.parquet")
 
     table_data.polars_df.lazy().sink_parquet(
         data_file_path,
